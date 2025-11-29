@@ -1,0 +1,280 @@
+\documentclass[a4paper,11pt]{article}
+
+% =========================================
+% XeLaTeX 用フォント・日本語設定
+% =========================================
+\usepackage{fontspec}
+\usepackage{xeCJK}          % 日本語用
+\usepackage{unicode-math}   % Unicode 数学フォント
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{calc}
+\usetikzlibrary{shapes,positioning}
+% --- 英文フォント ---
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Courier New}
+
+% --- 日本語フォント ---
+\setCJKmainfont{IPAexMincho}
+\setCJKsansfont{IPAexGothic}
+\setCJKmonofont{IPAGothic}
+
+% --- 数学フォント ---
+\setmathfont{Latin Modern Math}
+
+% =========================================
+% 基本パッケージ
+% =========================================
+\usepackage{amsmath}    % amsmath は OK
+\usepackage{unicode-math}        % 太字ベクトル
+\usepackage{physics}    % \dd など
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{mathtools}
+
+% 物理パッケージとの \dd 衝突回避
+\renewcommand{\dd}{\mathrm{d}}
+
+% ハイパーリンク色
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  citecolor=black
+}
+
+% 余白
+\geometry{margin=25mm}
+
+% 行間
+\renewcommand{\baselinestretch}{1.1}
+
+% 数式番号（セクションごと）
+\numberwithin{equation}{section}
+
+% =========================================
+% タイトル
+% =========================================
+\title{Replica Symmetry and One-step Replica Symmetry Breaking\\
+       in the Sherrington--Kirkpatrick Model}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Sherrington-Kirkpatrick模型とレプリカ法によるレプリカ対称解および1-Step RSB解}
+
+\subsection{SK模型の定義}
+SK模型は $N$ 個の Ising スピン 
+$\sigma_i \in \{\pm 1\}$ ($i=1,\dots,N$) に対して
+\begin{equation}
+    H(\boldsymbol{\sigma}) = - \sum_{1 \le i < j \le N} J_{ij}\,\sigma_i \sigma_j
+    \label{eq:SK-Hamiltonian}
+\end{equation}
+と定義される。結合 $J_{ij}$ は独立に分布するガウス乱数であり、
+\begin{equation}
+    J_{ij} \sim \mathcal{N}\Bigl(0, \frac{1}{N}\Bigr), \qquad
+    J_{ij} = J_{ji}, \quad J_{ii} = 0
+\end{equation}
+というスケーリングを採用する。この $1/N$ スケーリングにより 
+エネルギー $H$ は $O(N)$ の大きさをもち示量性を持つ。  
+熱力学極限 $N \to \infty$ において 1 スピンあたりの自由エネルギーは有界になる。
+
+温度 $T = 1/\beta$ における分配関数は
+\begin{equation}
+\begin{aligned}
+    Z_J 
+    &= \sum_{\{\sigma\}} \exp\bigl(-\beta H(\boldsymbol{\sigma})\bigr) \\
+    &= \sum_{\{\sigma\}} 
+       \exp\Bigl(
+           \beta \sum_{1 \le i < j \le N} J_{ij}\, \sigma_i \sigma_j
+       \Bigr)
+\end{aligned}
+\end{equation}
+
+自己平均性より、乱雑な結合に対する平均自由エネルギー密度 $f(\beta)$ を
+\begin{equation}
+    f(\beta) = - \frac{1}{\beta N} \, \mathbb{E}_J[\log Z_J]
+\end{equation}
+と定義して計算する。ここで $\mathbb{E}_J[\cdots]$ は $J_{ij}$ に関するガウス平均を表す。
+
+\subsection{レプリカ法}
+レプリカトリック
+\begin{equation}
+    \mathbb{E}_J[\log Z_J] = \lim_{n \to 0} 
+    \frac{\mathbb{E}_J[Z_J^n] - 1}{n}
+\end{equation}
+を用いる。ここで $n$ を形式的に自然数として導入し、$n$ 個のレプリカ 
+$\{\sigma^a\}$ ($a=1,\dots,n$) を導入する。このとき、
+\begin{equation}
+\begin{aligned}
+    \mathbb{E}_J[Z_J^n] 
+    &= \sum_{\{\sigma^a\}} 
+       \mathbb{E}_J \Biggl[
+           \exp \Bigl(
+               \beta \sum_{i<j} J_{ij} \sum_{a=1}^n \sigma_i^a \sigma_j^a
+           \Bigr)
+       \Biggr]
+\end{aligned}
+\end{equation}
+$J_{ij}$は平均$0$,分散$1/N$のガウス乱数であるから、
+\begin{equation}
+\begin{aligned}
+    \mathbb{E}_J\Bigl[
+        \exp\Bigl(
+            \beta J_{ij} \sum_a \sigma_i^a \sigma_j^a
+        \Bigr)
+    \Bigr]
+    &\propto
+    \int dJ_{ij} \,
+    \exp\Bigl(
+        - \frac{N}{2J^2} J_{ij}^2
+        + \beta J_{ij} \sum_a \sigma_i^a \sigma_j^a
+    \Bigr) \\
+    &= 
+    \int dJ_{ij} \,
+    \exp\Bigl(
+        - \frac{N}{2J^2} \Bigl(J_{ij} - \frac{\beta J^2}{N}\sum_a \sigma_i^a \sigma_j^a \Bigr)^2
+        + \frac{N}{2J^2} \Bigl( \frac{\beta J^2}{N} \sum_a \sigma_i^a \sigma_j^a \Bigr)^2
+    \Bigr) \\
+    &= \exp\Bigl(
+        \frac{\beta^2 J^2}{2N} \Bigl(\sum_a \sigma_i^a \sigma_j^a \Bigr)
+        \Bigl(\sum_b \sigma_i^b \sigma_j^b \Bigr)
+    \Bigr)
+\end{aligned}
+\end{equation}
+
+\begin{equation}
+\begin{aligned}
+    \mathbb{E}_J\bigl[Z_J^n\bigr]
+    &= \sum_{\{\sigma^a\}}
+       \prod_{i\ne j}
+       \exp\left(
+           \frac{\beta^2 J^2}{2N}
+           \sum_{a,b} 
+               \sigma_i^a\sigma_j^a
+               \sigma_i^b\sigma_j^b
+       \right)
+\\
+    &= \sum_{\{\sigma^a\}}
+       \exp\left(
+           \frac{\beta^2 J^2}{2N}
+           \sum_{a,b}
+           \sum_{i\ne j}
+                \sigma_i^a\sigma_i^b
+                \sigma_j^a\sigma_j^b
+       \right)
+\\
+    &= \sum_{\{\sigma^a\}}
+       \exp\left(
+           \frac{\beta^2 J^2}{2N}
+           \sum_{a,b}
+               \left( \sum_{i=1}^N \sigma_i^a\sigma_i^b \right)^2
+           \;-\;
+           \frac{n^2\beta^2 J^2}{2}
+       \right).
+\end{aligned}
+\end{equation}
+$\exp$の肩の第二項は$N$に対して小さい量なので無視できる。
+\begin{equation}
+\begin{aligned}
+    \mathbb{E}_J\bigl[Z_J^n\bigr]
+    &= \sum_{\{\sigma^a\}}
+       \exp\left(
+           \frac{\beta^2 J^2}{2N}
+           \sum_{a,b}
+               \left( \sum_{i=1}^N \sigma_i^a\sigma_i^b \right)^2
+       \right).
+\\
+    &= \sum_{\{\sigma^a\}}
+        \exp \left(
+            \frac{N\beta^2J^2}{2}
+            (\frac{1}{N} \sum_{i=1}^N \sigma_i^a\sigma_i^b)
+        \right)
+\\
+    &= \sum_{\{\sigma^a\}}\int dQ\exp(\frac{N\beta^2J^2}{2}\sum_{a,b}q_{ab}^2)\delta(Nq^{ab} - \sum_i \sigma_i^a\sigma_i^b)
+\\
+    &= \int dQ \exp(N(-\beta e(Q))+S(Q))
+\\
+    &\approx \exp(N(-\beta e(Q))+S(Q))    
+\end{aligned}
+\end{equation}
+
+以下、エントロピーを計算する。
+\begin{equation}
+\begin{aligned}
+    e^{NS(Q)}
+    &= \sum_{\{\sigma^a\}}\prod_{a,b}\delta(Nq_{ab}- \sum_{i=1}^N \sigma_i^a\sigma_i^b)
+\\
+    &= \int d\tilde{Q}\sum_{\{\sigma^a\}}\exp(-N\sum_{a,b}\frac{q_{ab}\tilde{q}_{ab}}{2}+\frac{1}{2}\sum_{a,b}\tilde{q}_{ab}\sum_{i=1}^N\sigma_i^a\sigma_i^b)
+\end{aligned}
+\end{equation}
+\subsection{レプリカ対称解と自由エネルギー}
+SK模型のレプリカ対称性の仮定では全てのレプリカは対等であると仮定し、
+\begin{equation}
+    q_{ab}^{\mathrm{(RS)}} = \begin{cases}
+        1, & a=b, \\[1ex]
+        q,&a\neq b,
+    \end{cases}
+\end{equation}
+\begin{equation}
+        \tilde{q}_{ab}^{\mathrm{(RS)}} = \begin{cases}
+        \tilde{Q}, & a=b, \\[1ex]
+        \tilde{q},&a\neq b,
+    \end{cases}
+    \label{eq:RS-ansatz}
+\end{equation}
+とパラメータ化する。これはすべてのレプリカが同じ統計的振る舞いをするという仮定に対応する。第二項の有効相互作用の計算において、
+\begin{equation}
+\begin{aligned}
+     \frac{1}{2} \sum_{ab}\tilde{q}_{ab}\sum_{i=1}^N\sigma_i^a\sigma_i^b
+    &=   \frac{1}{2}\tilde{Q} \sum_{a=1}^n\sum_{i=1}^N\sigma_i^a\sigma_i^a + \frac{1}{2}\tilde{q}\sum_{a\neq b}\sum_{i=1}^N\sigma_i^a\sigma_i^b
+\\
+    &= \frac{1}{2}nN\tilde{Q} + \frac{1}{2}\tilde{q}\sum_{i=1}^N((\sum_a\sigma_i^a)^2-\sum_a(\sigma_i^a)^2)
+\end{aligned}
+\end{equation}
+ここではバートストラトノビッチ変換により
+\begin{equation}
+\begin{aligned}
+    \exp(\frac{1}{2}\tilde{q}(\sum_a \sigma_i^a)^2) 
+    &= \int\frac{dz}{\sqrt{2\pi}}\exp(-\frac{1}{2}z^2+ z\sqrt{\tilde{q}}\sum_a \sigma_i^a)
+\\
+    &= \int Dz \exp(z\sqrt{\tilde{q}}\sum_a \sigma_i^a)
+\end{aligned}
+\end{equation}
+であるから、
+\begin{equation}
+    \exp(NS(Q)) = \int d\tilde{Q}\sum_{\{\sigma^a\}}\exp(-\sum_{a,b}\frac{Nq_{ab}\tilde{q}_{ab}}{2}+ \frac{1}{2}nN\tilde{Q}+ \frac{1}{2}\tilde{q}\sum_{i=1}^N(\sum_a\sigma_i^a)^2)
+\end{equation}
+\begin{equation}
+\begin{aligned}
+    \sum_{\{\sigma^a\}}\exp(\frac{1}{2}\tilde{q}\sum_{i=1}^N(\sum_a\sigma_i^a)^2))
+    &= \prod_{i=1}^N\sum_{\{\sigma^a\}}\int Dz\prod_{a=1}^n \exp(z\sqrt{\tilde{q}}\sigma_i^a)
+\\
+    &= \prod_{i=1}^N \int Dz \prod_{a=1}^n(\sum_{\{\sigma^a\}}\exp(z\sqrt{\tilde{q}}\sigma_i^a))
+\\
+    &= (\int Dz (2\cosh(z\sqrt{\tilde{q}} ))^n)^N
+\\
+    &= (\int Dz \exp(n\log 2\cosh(z\sqrt{\tilde{q}})))^N
+\\
+    &\approx (1 + n \int Dz \log 2\cosh (z\sqrt{\tilde{q}}))^N
+\\
+    &= \exp(N\log(1 + n\int Dz ~~)
+\\
+    &\approx \exp(nN\int Dz\log(2\cosh(z\sqrt{\tilde{q}})))
+\end{aligned}
+\end{equation}
+以上より、
+\begin{equation}
+\begin{aligned}
+    \exp(NS(Q))
+    &= \int d\tilde{Q}\exp(-\frac{N}{2}(n\tilde{Q}+n(n-1)q\tilde{q})+\frac{N}{2}n\tilde{Q}+nN\int Dz \log2\cosh(z\sqrt{\tilde{q}})
+\\
+    &= \int d\tilde{Q}\exp(Nf(\tilde{Q}))
+\end{aligned}
+\end{equation}
+\end{document}
